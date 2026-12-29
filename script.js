@@ -1,3 +1,18 @@
+// Cinematic opening sequence controls
+const cinematicIntro = document.getElementById("cinematicIntro");
+const enterSiteButton = document.getElementById("enterSite");
+const skipIntroButton = document.getElementById("skipIntro");
+
+function closeIntro() {
+  cinematicIntro.classList.add("is-hidden");
+  window.setTimeout(() => cinematicIntro.remove(), 1300);
+}
+enterSiteButton.addEventListener("click", closeIntro);
+skipIntroButton.addEventListener("click", closeIntro);
+
+// The opening is intentionally black for the first 30 seconds.
+// The heart and letter animation play during this opening; the visitor can enter sooner.
+
 const heartButton = document.getElementById("heartButton");
 const loveMessage = document.getElementById("loveMessage");
 const tapNote = document.getElementById("tapNote");

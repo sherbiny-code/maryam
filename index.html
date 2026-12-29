@@ -8,6 +8,71 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <section class="cinematic-intro" id="cinematicIntro" aria-label="رسالة من القلب">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-content">
+      <p class="intro-caption">A MESSAGE FROM THE HEART</p>
+      <div class="intro-heart-wrap">
+        <svg class="intro-heart" viewBox="0 0 320 340" role="img" aria-label="قلب تشريحي ينبض">
+          <defs>
+            <linearGradient id="introBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9aa8"/>
+              <stop offset=".48" stop-color="#d62950"/>
+              <stop offset="1" stop-color="#70152f"/>
+            </linearGradient>
+            <linearGradient id="introRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb0b7"/>
+              <stop offset="1" stop-color="#b31336"/>
+            </linearGradient>
+            <linearGradient id="introBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9edfff"/>
+              <stop offset="1" stop-color="#28649e"/>
+            </linearGradient>
+            <filter id="introGlow">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+          </defs>
+          <ellipse cx="160" cy="300" rx="95" ry="15" fill="#ec315d" opacity=".24" filter="url(#introGlow)"/>
+          <g class="intro-vessels">
+            <path d="M126 116 C105 78 109 38 132 24 C151 13 169 29 165 53 L158 105"
+              fill="none" stroke="url(#introBlue)" stroke-width="25" stroke-linecap="round"/>
+            <path d="M183 119 C184 73 205 38 228 43 C251 48 252 77 233 98 L207 137"
+              fill="none" stroke="url(#introRed)" stroke-width="24" stroke-linecap="round"/>
+            <path d="M144 116 C133 76 143 48 162 42 C181 37 195 55 187 79"
+              fill="none" stroke="url(#introRed)" stroke-width="17" stroke-linecap="round"/>
+            <path d="M105 133 C73 115 55 91 62 72 C69 55 89 58 101 77 L126 119"
+              fill="none" stroke="url(#introBlue)" stroke-width="17" stroke-linecap="round"/>
+            <path d="M133 36 C111 19 100 14 91 8 M226 57 C248 37 262 34 275 39 M151 56 C137 39 132 26 136 12"
+              fill="none" stroke="#e44c70" stroke-width="8" stroke-linecap="round"/>
+            <path d="M74 78 C52 67 40 53 37 39 M234 87 C257 85 273 94 283 108"
+              fill="none" stroke="#4d8fc3" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <path class="intro-heart-body" d="M160 126 C132 94 84 101 65 137 C42 181 73 229 111 261 C132 279 150 295 160 306 C174 290 194 274 215 252 C252 214 278 173 251 136 C230 106 188 99 160 126Z"
+            fill="url(#introBody)" stroke="#8e2048" stroke-width="5"/>
+          <path d="M158 131 C145 166 151 201 166 229 C178 250 177 273 161 300"
+            fill="none" stroke="#74152f" stroke-width="9" opacity=".7" stroke-linecap="round"/>
+          <path d="M157 166 C128 159 111 174 101 197 M169 195 C198 180 219 186 235 207 M118 140 C105 153 95 165 91 180 M202 132 C218 144 227 159 229 174"
+            fill="none" stroke="#ffb0bb" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+        </svg>
+      </div>
+      <div class="letter-flight" aria-label="I LOVE YOU">
+        <span class="flight-letter letter-i">I</span>
+        <span class="flight-letter letter-l">L</span>
+        <span class="flight-letter letter-o1">O</span>
+        <span class="flight-letter letter-v">V</span>
+        <span class="flight-letter letter-e">E</span>
+        <span class="flight-letter letter-y">Y</span>
+        <span class="flight-letter letter-o2">O</span>
+        <span class="flight-letter letter-u">U</span>
+      </div>
+      <h1 class="assembled-message">I LOVE YOU <span>♥</span></h1>
+      <p class="intro-subtitle">A little message, straight from the heart</p>
+      <button class="enter-site" id="enterSite" type="button">ادخلي عالم مريم ✨</button>
+    </div>
+    <button class="skip-intro" id="skipIntro" type="button">تخطي المقدمة</button>
+  </section>
+
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 

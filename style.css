@@ -166,3 +166,126 @@ footer { padding: 20px 10px 32px; color: #a17ba0; font-size: 12px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+
+/* Cinematic opening: black screen, anatomical heart, letters from vessels */
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #020103;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+.cinematic-intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-content { position: relative; z-index: 2; width: min(94vw, 620px); text-align: center; }
+.intro-caption {
+  margin: 0 0 2px;
+  color: #d99aad;
+  font-size: 10px;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: caption-in 1.2s ease 1s forwards;
+}
+.intro-heart-wrap { width: min(67vw, 300px); margin: 0 auto; position: relative; }
+.intro-heart {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(222, 29, 73, .36));
+  transform-origin: 50% 68%;
+  animation: intro-pulse 1.15s ease-in-out 1.2s infinite;
+}
+.intro-heart-wrap::after {
+  content: "";
+  position: absolute;
+  width: 65%; height: 16%;
+  left: 17%; bottom: 3%;
+  border-radius: 50%;
+  background: rgba(226, 24, 67, .3);
+  filter: blur(24px);
+}
+.intro-vessels { stroke-dasharray: 500; stroke-dashoffset: 500; animation: vessel-draw 2.5s ease 1.2s forwards; }
+.letter-flight { position: absolute; inset: 0; pointer-events: none; }
+.flight-letter {
+  position: absolute;
+  left: 50%; top: 47%;
+  display: grid; place-items: center;
+  width: 30px; height: 38px;
+  color: #ffb2c6;
+  font: 800 28px/1 Arial, sans-serif;
+  opacity: 0;
+  text-shadow: 0 0 14px #ff315e, 0 0 28px #b70c3d;
+}
+.letter-i  { --x: -130px; --y: -105px; animation: letter-gather 1.2s ease 4.2s forwards; }
+.letter-l  { --x:  115px; --y: -112px; animation: letter-gather 1.2s ease 4.55s forwards; }
+.letter-o1 { --x: -145px; --y:  -18px; animation: letter-gather 1.2s ease 4.9s forwards; }
+.letter-v  { --x:  145px; --y:  -12px; animation: letter-gather 1.2s ease 5.25s forwards; }
+.letter-e  { --x: -125px; --y:   88px; animation: letter-gather 1.2s ease 5.6s forwards; }
+.letter-y  { --x:  120px; --y:   90px; animation: letter-gather 1.2s ease 5.95s forwards; }
+.letter-o2 { --x:  -65px; --y:  140px; animation: letter-gather 1.2s ease 6.3s forwards; }
+.letter-u  { --x:   70px; --y:  140px; animation: letter-gather 1.2s ease 6.65s forwards; }
+.assembled-message {
+  margin: -3px 0 0;
+  color: #ffb3c8;
+  font: 800 clamp(30px, 8vw, 52px)/1.2 Arial, sans-serif;
+  letter-spacing: 3px;
+  opacity: 0;
+  text-shadow: 0 0 12px #e21e59, 0 0 30px rgba(226,30,89,.7);
+  animation: message-form 1.4s ease 7.7s forwards;
+}
+.assembled-message span { color: #ff527c; }
+.intro-subtitle {
+  margin: 8px 0 0;
+  color: #c99aaa;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: caption-in 1s ease 8.4s forwards;
+}
+.enter-site {
+  margin-top: 22px;
+  border: 1px solid rgba(255,180,205,.45);
+  border-radius: 28px;
+  padding: 11px 24px;
+  color: #fff;
+  background: rgba(177, 32, 79, .24);
+  font: 700 14px "Cairo", Tahoma, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  animation: caption-in 1s ease 9s forwards;
+  box-shadow: 0 0 22px rgba(222,29,73,.18);
+}
+.enter-site:hover { background: rgba(207,42,94,.45); }
+.skip-intro {
+  position: absolute; left: 18px; bottom: 18px;
+  border: 0; color: #cdaab8; background: transparent;
+  font: 12px "Cairo", Tahoma, sans-serif; cursor: pointer;
+  opacity: .7;
+}
+@keyframes intro-pulse {
+  0%,100% { transform: scale(1); }
+  13% { transform: scale(1.045); }
+  26% { transform: scale(1); }
+  40% { transform: scale(1.065); }
+  56% { transform: scale(1); }
+}
+@keyframes vessel-draw { to { stroke-dashoffset: 0; } }
+@keyframes letter-gather {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.35); }
+  20% { opacity: 1; }
+  75% { opacity: 1; transform: translate(0, 0) scale(1.1); }
+  100% { opacity: 0; transform: translate(0, 0) scale(.5); }
+}
+@keyframes message-form {
+  from { opacity: 0; transform: scale(.72); filter: blur(8px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes caption-in { to { opacity: 1; } }
+@media (max-height: 650px) {
+  .intro-heart-wrap { width: min(48vh, 230px); }
+  .intro-caption { margin-bottom: -5px; }
+  .enter-site { margin-top: 10px; }
+}
