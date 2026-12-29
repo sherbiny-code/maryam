@@ -1,301 +1,119 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5d9ff">
-<title>Maryam's World 💜</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: linear-gradient(135deg,#ffe0f0,#e8d5ff,#ffd6e9);
-  color: #663366;
-  text-align: center;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-header {
-  padding: 35px 15px;
-}
-
-h1 {
-  font-size: 36px;
-  color: #a04491;
-  text-shadow: 0 3px 12px #fff;
-}
-
-.subtitle {
-  margin-top: 12px;
-  font-size: 17px;
-}
-
-.container {
-  width: 92%;
-  max-width: 650px;
-  margin: auto;
-}
-
-.card {
-  background: rgba(255,255,255,.8);
-  padding: 25px;
-  border-radius: 25px;
-  margin: 20px 0;
-  box-shadow: 0 8px 25px #a75b9630;
-}
-
-button {
-  border: none;
-  padding: 13px 23px;
-  margin: 8px;
-  border-radius: 30px;
-  background: linear-gradient(45deg,#e56ab4,#a66be5);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-button:hover {
-  transform: scale(1.06);
-}
-
-#heart {
-  font-size: 75px;
-  cursor: pointer;
-  display: inline-block;
-  animation: glow 1.5s infinite alternate;
-  margin: 15px;
-}
-
-@keyframes glow {
-  from {
-    filter: drop-shadow(0 0 5px #ff69b4);
-    transform: scale(1);
-  }
-  to {
-    filter: drop-shadow(0 0 25px #d633ff);
-    transform: scale(1.15);
-  }
-}
-
-#surprise {
-  display: none;
-  margin-top: 20px;
-  font-size: 20px;
-  color: #a04491;
-  line-height: 2;
-}
-
-.question {
-  font-size: 20px;
-  margin: 20px 0;
-}
-
-#result {
-  margin-top: 15px;
-  font-weight: bold;
-  font-size: 18px;
-}
-
-footer {
-  padding: 25px;
-  color: #965b91;
-}
-
-.sparkle {
-  position: fixed;
-  pointer-events: none;
-  animation: fall 5s linear infinite;
-  z-index: -1;
-}
-
-@keyframes fall {
-  from { transform: translateY(-30px) rotate(0); }
-  to { transform: translateY(110vh) rotate(360deg); }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7d8ec">
+  <title>Maryam's World 💜</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<header>
-  <h1>💜 Mary's World 💜</h1>
-  <p class="subtitle">أهلاً يا مريم! مستعدة لعالم مليان مفاجآت؟ ✨</p>
-</header>
+  <header class="hero">
+    <span class="eyebrow">A LITTLE WORLD FULL OF MAGIC</span>
+    <h1>Maryam's World <span>💜</span></h1>
+    <p>مساحة صغيرة مليانة مفاجآت ولحظات جميلة</p>
+  </header>
 
-<div class="container">
+  <main class="container">
+    <section class="card intro">
+      <div class="mini-flower">✿</div>
+      <h2>أهلاً يا مريم 🌷</h2>
+      <p>اضغطي على القلب واكتشفي الرسالة اللي مستخبية جواه.</p>
+    </section>
 
-  <section class="card">
-    <h2>🌸 أهلاً بيكي يا مريم 🌸</h2>
-    <p style="margin-top:15px;line-height:2">
-      هنا عالم صغير معمول علشان تستمتعي بوقتك،
-      وتلعبي وتكتشفي مفاجآت جديدة!
-    </p>
-  </section>
+    <section class="card heart-card">
+      <span class="section-kicker">A SPECIAL SURPRISE</span>
+      <h2>رسالة طالعة من القلب</h2>
+      <p class="hint">اضغطي على القلب عشان تبدأ المفاجأة</p>
 
-  <section class="card">
-    <h2>💖 صندوق المفاجآت</h2>
-    <p>اضغطي على القلب واكتشفي المفاجأة!</p>
+      <button class="heart-button" id="heartButton" type="button" aria-label="اضغطي لفتح المفاجأة">
+        <svg class="anatomical-heart" viewBox="0 0 320 340" role="img" aria-label="قلب تشريحي مرسوم بأسلوب فني">
+          <defs>
+            <linearGradient id="heartBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff829b"/>
+              <stop offset=".48" stop-color="#d92e59"/>
+              <stop offset="1" stop-color="#791b45"/>
+            </linearGradient>
+            <linearGradient id="vesselRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9caa"/>
+              <stop offset="1" stop-color="#a81743"/>
+            </linearGradient>
+            <linearGradient id="vesselBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9bdcff"/>
+              <stop offset="1" stop-color="#2866a8"/>
+            </linearGradient>
+            <filter id="heartShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
 
-    <div id="heart" onclick="showSurprise()">💗</div>
+          <ellipse cx="160" cy="294" rx="93" ry="17" fill="#a32d64" opacity=".22" filter="url(#heartShadow)"/>
 
-    <div id="surprise">
-      🎉 مفاجأة جميلة ليكي! 🎉
-      <br>
-      خلي يومك مليان ضحك ونجاح وأخبار حلوة.
-      <br>
-      🌷 إنتِ بطلة اليوم! 🌷
-    </div>
-  </section>
+          <!-- Major vessels -->
+          <path class="vessel" d="M126 116 C105 78 109 38 132 24 C151 13 169 29 165 53 L158 105"
+                fill="none" stroke="url(#vesselBlue)" stroke-width="25" stroke-linecap="round"/>
+          <path class="vessel" d="M183 119 C184 73 205 38 228 43 C251 48 252 77 233 98 L207 137"
+                fill="none" stroke="url(#vesselRed)" stroke-width="24" stroke-linecap="round"/>
+          <path class="vessel" d="M144 116 C133 76 143 48 162 42 C181 37 195 55 187 79"
+                fill="none" stroke="url(#vesselRed)" stroke-width="17" stroke-linecap="round"/>
+          <path class="vessel" d="M105 133 C73 115 55 91 62 72 C69 55 89 58 101 77 L126 119"
+                fill="none" stroke="url(#vesselBlue)" stroke-width="17" stroke-linecap="round"/>
 
-  <section class="card">
-    <h2>🧠 اختبري ذكاءك</h2>
-    <div class="question" id="question">
-      ما هو الشيء الذي كلما أخذت منه كبر؟
-    </div>
+          <!-- Branches -->
+          <path d="M133 36 C111 19 100 14 91 8 M226 57 C248 37 262 34 275 39 M151 56 C137 39 132 26 136 12"
+                fill="none" stroke="#d94c70" stroke-width="8" stroke-linecap="round"/>
+          <path d="M74 78 C52 67 40 53 37 39 M234 87 C257 85 273 94 283 108"
+                fill="none" stroke="#4d8fc3" stroke-width="7" stroke-linecap="round"/>
 
-    <div id="answers">
-      <button onclick="checkAnswer(0)">البحر</button>
-      <button onclick="checkAnswer(1)">الحفرة</button>
-      <button onclick="checkAnswer(2)">الشجرة</button>
-    </div>
+          <!-- Heart body -->
+          <path class="heart-body" d="M160 126
+            C132 94 84 101 65 137
+            C42 181 73 229 111 261
+            C132 279 150 295 160 306
+            C174 290 194 274 215 252
+            C252 214 278 173 251 136
+            C230 106 188 99 160 126Z"
+            fill="url(#heartBody)" stroke="#8e2048" stroke-width="5"/>
 
-    <div id="result"></div>
-    <button onclick="nextQuestion()">السؤال التالي 🔄</button>
-  </section>
+          <!-- Anatomical grooves and vessels on surface -->
+          <path d="M158 131 C145 166 151 201 166 229 C178 250 177 273 161 300"
+                fill="none" stroke="#7f173e" stroke-width="9" opacity=".65" stroke-linecap="round"/>
+          <path d="M157 166 C128 159 111 174 101 197 M169 195 C198 180 219 186 235 207"
+                fill="none" stroke="#ffb0b7" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+          <path d="M118 140 C105 153 95 165 91 180 M202 132 C218 144 227 159 229 174"
+                fill="none" stroke="#f8a0ad" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+          <path d="M128 212 C112 225 106 240 111 254 M190 222 C207 234 210 247 203 260"
+                fill="none" stroke="#8d1742" stroke-width="6" stroke-linecap="round" opacity=".6"/>
 
-  <section class="card">
-    <h2>😂 سؤال عشوائي</h2>
-    <p id="funnyQuestion" style="margin:20px">
-      لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟
-    </p>
-    <button onclick="randomQuestion()">سؤال جديد 🎲</button>
-  </section>
+          <!-- Small coronary branches -->
+          <path d="M154 153 C135 145 124 137 119 124 M153 153 C139 174 128 187 112 190
+                   M177 178 C193 160 207 151 222 151 M177 178 C194 202 203 215 219 221"
+                fill="none" stroke="#ffc0c6" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="heart-glow"></span>
+      </button>
 
-  <section class="card">
-    <h2>🏆 لوحة الإنجازات</h2>
-    <p>المفاجآت المكتشفة: <span id="points">0</span></p>
-    <p>الإجابات الصحيحة: <span id="correct">0</span></p>
-    <p style="margin-top:15px">كملي اللعب واجمعي النقاط! 🌟</p>
-  </section>
+      <div class="love-message" id="loveMessage" aria-live="polite">
+        <div class="love-title">I LOVE YOU <span>♥</span></div>
+        <p>رسالة صغيرة طالعة من القلب 💗</p>
+      </div>
+      <p class="tap-note" id="tapNote">اضغطي مرة واحدة 💞</p>
+    </section>
 
-</div>
+    <section class="card fun-card">
+      <span class="section-kicker">A LITTLE FUN</span>
+      <h2>سؤال عشوائي 🎲</h2>
+      <p id="funnyQuestion">لو عندك آلة زمن، تختاري الماضي ولا المستقبل؟</p>
+      <button class="primary-button" id="newQuestion" type="button">سؤال جديد</button>
+    </section>
 
-<footer>
-  Made with 💜 for Maryam
-  <br>
-  © 2026 Mary's World
-</footer>
+    <footer>Made with care for Maryam · 2026 ✨</footer>
+  </main>
 
-<script>
-let points = 0;
-let correct = 0;
-let current = 0;
-
-const questions = [
-  {
-    q: "ما هو الشيء الذي كلما أخذت منه كبر؟",
-    a: ["البحر","الحفرة","الشجرة"],
-    correct: 1
-  },
-  {
-    q: "كم عدد أيام الأسبوع؟",
-    a: ["خمسة","سبعة","ثمانية"],
-    correct: 1
-  },
-  {
-    q: "ما هو الكوكب الأحمر؟",
-    a: ["المريخ","الأرض","الزهرة"],
-    correct: 0
-  },
-  {
-    q: "ما هو الحيوان المعروف بسفينة الصحراء؟",
-    a: ["الحصان","الجمل","الفيل"],
-    correct: 1
-  }
-];
-
-function showSurprise() {
-  document.getElementById("surprise").style.display = "block";
-  points++;
-  updateScore();
-}
-
-function checkAnswer(index) {
-  const q = questions[current];
-
-  if(index === q.correct) {
-    document.getElementById("result").innerHTML =
-      "🎉 إجابة صحيحة! برافو يا مريم";
-    correct++;
-    points++;
-  } else {
-    document.getElementById("result").innerHTML =
-      "😄 إجابة مش صحيحة، حاولي تاني!";
-  }
-
-  updateScore();
-}
-
-function nextQuestion() {
-  current = (current + 1) % questions.length;
-
-  const q = questions[current];
-
-  document.getElementById("question").innerText = q.q;
-
-  document.getElementById("answers").innerHTML =
-    q.a.map((answer,i) =>
-      `<button onclick="checkAnswer(${i})">${answer}</button>`
-    ).join("");
-
-  document.getElementById("result").innerText = "";
-}
-
-function updateScore() {
-  document.getElementById("points").innerText = points;
-  document.getElementById("correct").innerText = correct;
-}
-
-const funnyQuestions = [
-  "لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟",
-  "لو عندك آلة زمن، هتروحي للماضي ولا المستقبل؟",
-  "لو تقدري تتكلمي مع الحيوانات، هتختاري مين؟",
-  "لو كسبتي رحلة مجانية، هتسافري فين؟",
-  "لو بقيتي مديرة المدرسة ليوم، أول قرار هيكون إيه؟",
-  "لو عندك قوة خارقة، هتختاري إيه؟"
-];
-
-function randomQuestion() {
-  const random = Math.floor(Math.random() * funnyQuestions.length);
-  document.getElementById("funnyQuestion").innerText =
-    funnyQuestions[random];
-}
-
-function createSparkle() {
-  const s = document.createElement("div");
-  s.className = "sparkle";
-  s.innerHTML = ["💜","✨","🌸","💗"][Math.floor(Math.random()*4)];
-  s.style.left = Math.random()*100 + "vw";
-  s.style.top = "-30px";
-  s.style.fontSize = (15 + Math.random()*15) + "px";
-  s.style.animationDuration = (3 + Math.random()*5) + "s";
-
-  document.body.appendChild(s);
-
-  setTimeout(() => s.remove(), 8000);
-}
-
-setInterval(createSparkle, 700);
-</script>
-
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
 </body>
 </html>

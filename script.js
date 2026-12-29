@@ -1,147 +1,61 @@
+const heartButton = document.getElementById("heartButton");
+const loveMessage = document.getElementById("loveMessage");
+const tapNote = document.getElementById("tapNote");
+const floatingLayer = document.getElementById("floatingLayer");
 
-let score = 0;
-let currentQuestion = 0;
-let currentGame = [];
+let opened = false;
 
-const quizQuestions = [
-  {
-    q: "ما هو الكوكب المعروف بالكوكب الأحمر؟",
-    a: ["الأرض", "المريخ", "الزهرة"],
-    correct: 1
-  },
-  {
-    q: "كم عدد أيام السنة العادية؟",
-    a: ["300", "365", "400"],
-    correct: 1
-  },
-  {
-    q: "ما هو أكبر محيط في العالم؟",
-    a: ["الهادئ", "الأطلسي", "الهندي"],
-    correct: 0
-  },
-  {
-    q: "كم ضلعاً للمثلث؟",
-    a: ["ثلاثة", "أربعة", "خمسة"],
-    correct: 0
+heartButton.addEventListener("click", () => {
+  if (!opened) {
+    opened = true;
+    loveMessage.classList.add("show");
+    tapNote.textContent = "💗 رسالة من القلب 💗";
+    heartButton.setAttribute("aria-label", "تم فتح المفاجأة");
   }
+  launchLove();
+});
+
+function launchLove() {
+  const rect = heartButton.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height * 0.48;
+
+  const word = document.createElement("span");
+  word.className = "float-word";
+  word.textContent = "I LOVE YOU ♥";
+  word.style.left = `${Math.max(8, Math.min(window.innerWidth - 170, centerX - 75))}px`;
+  word.style.top = `${Math.max(90, centerY)}px`;
+  floatingLayer.appendChild(word);
+  setTimeout(() => word.remove(), 3000);
+
+  const hearts = ["💗", "💖", "💕", "♥"];
+  for (let i = 0; i < 9; i++) {
+    const heart = document.createElement("span");
+    heart.className = "float-heart";
+    heart.textContent = hearts[i % hearts.length];
+    heart.style.left = `${centerX + (Math.random() * 180 - 90)}px`;
+    heart.style.top = `${centerY + (Math.random() * 50 - 20)}px`;
+    heart.style.animationDelay = `${Math.random() * 0.45}s`;
+    floatingLayer.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+const questions = [
+  "لو عندك آلة زمن، تختاري الماضي ولا المستقبل؟",
+  "لو تقدري تتعلمي مهارة في يوم واحد، هتكون إيه؟",
+  "لو هتسافري مكان جديد، تختاري البحر ولا الجبل؟",
+  "إيه أكتر حاجة بسيطة ممكن تحسّن يومك؟",
+  "لو عندك يوم كامل من غير أي التزامات، هتعملي إيه؟",
+  "تفضلي المفاجآت ولا التخطيط لكل حاجة؟"
 ];
 
-const funnyQuestions = [
-  "لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟ 😂",
-  "لو عندك آلة زمن، هتروحي للماضي ولا المستقبل؟",
-  "لو بقيتي مديرة العالم ليوم واحد، أول قرار هيكون إيه؟",
-  "لو الحيوانات بتتكلم، تحبي تتكلمي مع أنهي حيوان؟",
-  "لو كسبتي مليون جنيه، أول حاجة هتعمليها إيه؟"
-];
-
-function showSection(id) {
-  document.querySelectorAll(".section").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  const target = document.getElementById(id);
-
-  if (target) {
-    target.classList.add("active");
-    target.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+const questionText = document.getElementById("funnyQuestion");
+document.getElementById("newQuestion").addEventListener("click", () => {
+  const current = questionText.textContent;
+  let next = current;
+  while (next === current && questions.length > 1) {
+    next = questions[Math.floor(Math.random() * questions.length)];
   }
-}
-
-function startQuiz() {
-  currentQuestion = 0;
-  currentGame = quizQuestions;
-  showSection("quiz");
-  showQuestion();
-}
-
-function showQuestion() {
-  const container = document.getElementById("quizContent");
-
-  if (currentQuestion >= currentGame.length) {
-    container.innerHTML = `
-      <h3>🎉 خلصتي الاختبار!</h3>
-      <p>إجاباتك الصحيحة في الاختبار: 
-      ${currentGame.filter((q, i) => q.userCorrect).length}
-      من ${currentGame.length}</p>
-      <button onclick="startQuiz()">إعادة اللعب 🔄</button>
-    `;
-    return;
-  }
-
-  const q = currentGame[currentQuestion];
-
-  container.innerHTML = `
-    <p>السؤال ${currentQuestion + 1} من ${currentGame.length}</p>
-    <div class="question">${q.q}</div>
-    ${q.a.map((answer, index) => `
-      <button class="answer" onclick="checkAnswer(${index})">
-        ${answer}
-      </button>
-    `).join("")}
-  `;
-}
-
-function checkAnswer(index) {
-  const q = currentGame[currentQuestion];
-  const buttons = document.querySelectorAll("#quizContent .answer");
-
-  buttons.forEach(button => button.disabled = true);
-
-  if (index === q.correct) {
-    q.userCorrect = true;
-    score++;
-    document.getElementById("score").textContent = score;
-    buttons[index].classList.add("correct");
-  } else {
-    q.userCorrect = false;
-    buttons[index].classList.add("wrong");
-    buttons[q.correct].classList.add("correct");
-  }
-
-  const next = document.createElement("button");
-  next.textContent = "السؤال التالي ←";
-  next.onclick = () => {
-    currentQuestion++;
-    showQuestion();
-  };
-
-  document.getElementById("quizContent").appendChild(next);
-}
-
-function startFunny() {
-  showSection("funny");
-
-  const content = document.getElementById("funnyContent");
-  const question = funnyQuestions[
-    Math.floor(Math.random() * funnyQuestions.length)
-  ];
-
-  content.innerHTML = `
-    <div class="question">${question}</div>
-    <p>فكري في إجابتك وقوليها بصوت عالي 😄</p>
-    <button onclick="startFunny()">سؤال تاني 😂</button>
-  `;
-}
-
-const gifts = [
-  "مبروك يا مريم! كسبتي لقب نجمة اليوم ⭐",
-  "مفاجأة! يومك النهارده لازم يكون مليان ضحك 🌸",
-  "تحدي ليكي: اضحكي لمدة 10 ثواني من غير سبب 😂",
-  "أنتِ بطلة الألعاب النهارده! 🏆",
-  "مهمتك الجديدة: اختاري أغنية بتحبيها واسمعيها 🎵"
-];
-
-function openGift() {
-  const result = document.getElementById("giftResult");
-
-  const gift = gifts[
-    Math.floor(Math.random() * gifts.length)
-  ];
-
-  result.textContent = gift;
-  result.style.fontSize = "19px";
-  result.style.marginTop = "20px";
-}
+  questionText.textContent = next;
+});
