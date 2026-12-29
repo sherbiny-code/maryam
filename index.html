@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5d9ff">
+  <title>Maryam's World 🌸</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌸 Maryam's World</div>
+    <div class="subtitle">أهلاً بيكي في عالم المرح!</div>
+  </header>
+
+  <main>
+    <section class="welcome card">
+      <div class="big-flower">🌷</div>
+      <h1>أهلاً يا مريم!</h1>
+      <p>مستعدة ليوم مليان ألعاب وضحك ومفاجآت؟</p>
+      <button onclick="showSection('games')">يلا نبدأ 🚀</button>
+    </section>
+
+    <section id="games" class="card section">
+      <h2>🎮 اختاري لعبتك</h2>
+
+      <div class="game-grid">
+        <button class="game-button" onclick="startQuiz()">
+          🧠
+          <span>اختبار الذكاء</span>
+        </button>
+
+        <button class="game-button" onclick="startFunny()">
+          😂
+          <span>أسئلة مضحكة</span>
+        </button>
+
+        <button class="game-button" onclick="showSection('gift')">
+          🎁
+          <span>صندوق المفاجآت</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="quiz" class="card section hidden">
+      <h2>🧠 اختبري ذكاءك</h2>
+      <div id="quizContent"></div>
+    </section>
+
+    <section id="funny" class="card section hidden">
+      <h2>😂 أسئلة خفيفة</h2>
+      <div id="funnyContent"></div>
+    </section>
+
+    <section id="gift" class="card section hidden">
+      <h2>🎁 صندوق المفاجآت</h2>
+      <p>يا ترى إيه اللي مستخبي جواه؟</p>
+      <div class="gift-icon" onclick="openGift()">🎁</div>
+      <p id="giftResult"></p>
+    </section>
+
+    <section class="card section">
+      <h2>⭐ لوحة الإنجازات</h2>
+      <p>عدد الإجابات الصحيحة:</p>
+      <div class="score" id="score">0</div>
+    </section>
+
+    <button class="back-button" onclick="showSection('games')">
+      الرجوع للألعاب
+    </button>
+  </main>
+
+  <footer>
+    Made for Maryam 🌸
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
