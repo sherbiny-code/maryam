@@ -1,272 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8e9f5">
-  <title>Maryam's World 🌸</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #493b59;
-      background: linear-gradient(135deg, #fff1f7, #eeeaff, #e8f5ff);
-      padding: 22px 14px 40px;
-    }
-    .container { width: min(760px, 100%); margin: 0 auto; }
-    .top {
-      text-align: center;
-      padding: 20px 10px 12px;
-    }
-    .top .flower { font-size: 42px; }
-    h1 { margin: 8px 0; color: #8d5a9f; font-size: clamp(28px, 6vw, 42px); }
-    .subtitle { margin: 8px 0 0; color: #766781; }
-    .card {
-      background: rgba(255,255,255,.88);
-      border: 1px solid rgba(190,160,210,.35);
-      border-radius: 22px;
-      padding: 24px;
-      margin: 16px 0;
-      box-shadow: 0 10px 30px rgba(105,75,130,.09);
-    }
-    .section { display: none; }
-    .section.active { display: block; animation: appear .35s ease; }
-    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    h2 { color: #865b9c; margin-top: 0; }
-    p { line-height: 1.8; }
-    button {
-      border: 0;
-      border-radius: 13px;
-      padding: 12px 18px;
-      margin: 6px 4px;
-      color: white;
-      background: linear-gradient(135deg, #bd82c9, #8d78c9);
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform .15s, opacity .15s;
-    }
-    button:hover { transform: translateY(-2px); }
-    button:disabled { opacity: .65; cursor: default; transform: none; }
-    .secondary { color: #79558b; background: #f2e8f7; }
-    .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 15px; }
-    .welcome { text-align: center; }
-    .welcome-emoji { font-size: 54px; margin: 5px; }
-    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 13px; }
-    .game-tile {
-      background: #fbf5ff;
-      border: 1px solid #eadcf2;
-      border-radius: 17px;
-      padding: 18px 12px;
-      text-align: center;
-    }
-    .game-tile .emoji { font-size: 34px; }
-    .game-tile h3 { margin: 8px 0; color: #80568f; }
-    .game-tile p { font-size: 14px; margin: 5px 0 12px; }
-    .question {
-      background: #faf4ff;
-      border: 1px solid #eadcf5;
-      padding: 18px;
-      border-radius: 15px;
-      margin: 14px 0;
-      font-size: 19px;
-      line-height: 1.7;
-      text-align: center;
-    }
-    .answers { display: grid; gap: 8px; }
-    .answers button { width: 100%; margin: 0; }
-    .answers button.correct { background: #55a77c; }
-    .answers button.wrong { background: #d77b91; }
-    .score-line { text-align: center; font-weight: bold; color: #80568f; }
-    .gift-box { font-size: 78px; text-align: center; margin: 12px; }
-    #giftResult { text-align: center; font-size: 20px; color: #87569a; line-height: 1.8; min-height: 55px; }
-    .footer { text-align: center; color: #92859b; font-size: 12px; padding: 14px; }
-    @media (max-width: 480px) {
-      .card { padding: 18px; }
-      button { padding: 11px 14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5d9ff">
+<title>Maryam's World 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe0f0,#e8d5ff,#ffd6e9);
+  color: #663366;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 35px 15px;
+}
+
+h1 {
+  font-size: 36px;
+  color: #a04491;
+  text-shadow: 0 3px 12px #fff;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.container {
+  width: 92%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,.8);
+  padding: 25px;
+  border-radius: 25px;
+  margin: 20px 0;
+  box-shadow: 0 8px 25px #a75b9630;
+}
+
+button {
+  border: none;
+  padding: 13px 23px;
+  margin: 8px;
+  border-radius: 30px;
+  background: linear-gradient(45deg,#e56ab4,#a66be5);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+#heart {
+  font-size: 75px;
+  cursor: pointer;
+  display: inline-block;
+  animation: glow 1.5s infinite alternate;
+  margin: 15px;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px #ff69b4);
+    transform: scale(1);
+  }
+  to {
+    filter: drop-shadow(0 0 25px #d633ff);
+    transform: scale(1.15);
+  }
+}
+
+#surprise {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  color: #a04491;
+  line-height: 2;
+}
+
+.question {
+  font-size: 20px;
+  margin: 20px 0;
+}
+
+#result {
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+footer {
+  padding: 25px;
+  color: #965b91;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  animation: fall 5s linear infinite;
+  z-index: -1;
+}
+
+@keyframes fall {
+  from { transform: translateY(-30px) rotate(0); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <header class="top">
-      <div class="flower">🌸 ✨ 🌷</div>
-      <h1>Maryam's World</h1>
-      <p class="subtitle">مساحة صغيرة للمرح والأسئلة والمفاجآت</p>
-    </header>
 
-    <section id="home" class="card section active welcome">
-      <div class="welcome-emoji">🎀</div>
-      <h2>أهلاً بيكي في عالم مريم!</h2>
-      <p>هنا شوية ألعاب خفيفة وأسئلة لطيفة ومفاجأة صغيرة. اختاري اللي يعجبك وابدئي اللعب 😄</p>
-      <button onclick="showSection('games')">يلا نبدأ 🚀</button>
-    </section>
+<header>
+  <h1>💜 Mary's World 💜</h1>
+  <p class="subtitle">أهلاً يا مريم! مستعدة لعالم مليان مفاجآت؟ ✨</p>
+</header>
 
-    <section id="games" class="card section">
-      <h2>اختاري لعبة 🎮</h2>
-      <div class="game-grid">
-        <div class="game-tile">
-          <div class="emoji">🧠</div>
-          <h3>اختبار المعلومات</h3>
-          <p>أسئلة سريعة ومتنوعة.</p>
-          <button onclick="startQuiz()">ابدئي الاختبار</button>
-        </div>
-        <div class="game-tile">
-          <div class="emoji">😂</div>
-          <h3>أسئلة عشوائية</h3>
-          <p>أسئلة خفيفة بإجابات من خيالك.</p>
-          <button onclick="startFunny()">ابدئي الأسئلة</button>
-        </div>
-        <div class="game-tile">
-          <div class="emoji">🎁</div>
-          <h3>صندوق المفاجآت</h3>
-          <p>افتحي الصندوق وشوفي المفاجأة.</p>
-          <button onclick="showSection('gift')">افتحي الصندوق</button>
-        </div>
-      </div>
-      <div class="button-row"><button class="secondary" onclick="showSection('home')">الصفحة الرئيسية</button></div>
-    </section>
+<div class="container">
 
-    <section id="quiz" class="card section">
-      <h2>اختبار المعلومات 🧠</h2>
-      <p class="score-line">النقاط: <span id="score">0</span></p>
-      <div id="quizContent"></div>
-      <div class="button-row"><button class="secondary" onclick="showSection('games')">رجوع للألعاب</button></div>
-    </section>
+  <section class="card">
+    <h2>🌸 أهلاً بيكي يا مريم 🌸</h2>
+    <p style="margin-top:15px;line-height:2">
+      هنا عالم صغير معمول علشان تستمتعي بوقتك،
+      وتلعبي وتكتشفي مفاجآت جديدة!
+    </p>
+  </section>
 
-    <section id="funny" class="card section">
-      <h2>سؤال عشوائي 😂</h2>
-      <div id="funnyContent"></div>
-      <div class="button-row"><button class="secondary" onclick="showSection('games')">رجوع للألعاب</button></div>
-    </section>
+  <section class="card">
+    <h2>💖 صندوق المفاجآت</h2>
+    <p>اضغطي على القلب واكتشفي المفاجأة!</p>
 
-    <section id="gift" class="card section">
-      <h2>صندوق المفاجآت 🎁</h2>
-      <div class="gift-box">🎁</div>
-      <p style="text-align:center">اضغطي على الزر عشان تعرفي المفاجأة.</p>
-      <div class="button-row"><button onclick="openGift()">افتحي المفاجأة ✨</button></div>
-      <div id="giftResult"></div>
-      <div class="button-row"><button class="secondary" onclick="showSection('games')">رجوع للألعاب</button></div>
-    </section>
+    <div id="heart" onclick="showSurprise()">💗</div>
 
-    <footer class="footer">Made with 🌸 for a fun little break</footer>
-  </main>
+    <div id="surprise">
+      🎉 مفاجأة جميلة ليكي! 🎉
+      <br>
+      خلي يومك مليان ضحك ونجاح وأخبار حلوة.
+      <br>
+      🌷 إنتِ بطلة اليوم! 🌷
+    </div>
+  </section>
 
-  <script>
-    let score = 0;
-    let currentQuestion = 0;
-    let currentGame = [];
+  <section class="card">
+    <h2>🧠 اختبري ذكاءك</h2>
+    <div class="question" id="question">
+      ما هو الشيء الذي كلما أخذت منه كبر؟
+    </div>
 
-    const quizQuestions = [
-      { q: "ما هو الكوكب المعروف بالكوكب الأحمر؟", a: ["الأرض", "المريخ", "الزهرة"], correct: 1 },
-      { q: "كم عدد أيام السنة العادية؟", a: ["300", "365", "400"], correct: 1 },
-      { q: "ما هو أكبر محيط في العالم؟", a: ["الهادئ", "الأطلسي", "الهندي"], correct: 0 },
-      { q: "كم ضلعاً للمثلث؟", a: ["ثلاثة", "أربعة", "خمسة"], correct: 0 },
-      { q: "ما هو الحيوان المعروف بسفينة الصحراء؟", a: ["الحصان", "الجمل", "الغزال"], correct: 1 }
-    ];
+    <div id="answers">
+      <button onclick="checkAnswer(0)">البحر</button>
+      <button onclick="checkAnswer(1)">الحفرة</button>
+      <button onclick="checkAnswer(2)">الشجرة</button>
+    </div>
 
-    const funnyQuestions = [
-      "لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟ 😂",
-      "لو عندك آلة زمن، هتروحي للماضي ولا المستقبل؟",
-      "لو بقيتي مديرة العالم ليوم واحد، أول قرار هيكون إيه؟",
-      "لو الحيوانات بتتكلم، تحبي تتكلمي مع أنهي حيوان؟",
-      "لو كسبتي مليون جنيه، أول حاجة هتعمليها إيه؟",
-      "لو تقدري تتعلمي مهارة في ثانية واحدة، تختاري إيه؟"
-    ];
+    <div id="result"></div>
+    <button onclick="nextQuestion()">السؤال التالي 🔄</button>
+  </section>
 
-    const gifts = [
-      "🎉 مفاجأة! يومك يكون مليان أخبار حلوة وضحك.",
-      "🌷 تذكرة تذكير: خدي استراحة صغيرة واعملي حاجة بتحبيها.",
-      "⭐ تحدي اليوم: اتعلمي معلومة جديدة واحكيها لحد.",
-      "🍫 هدية خيالية: شوكولاتة من غير ما تخلص!",
-      "🏆 مبروك! كسبتي لقب بطلة المرح النهارده."
-    ];
+  <section class="card">
+    <h2>😂 سؤال عشوائي</h2>
+    <p id="funnyQuestion" style="margin:20px">
+      لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟
+    </p>
+    <button onclick="randomQuestion()">سؤال جديد 🎲</button>
+  </section>
 
-    function showSection(id) {
-      document.querySelectorAll(".section").forEach(section => {
-        section.classList.remove("active");
-      });
-      const target = document.getElementById(id);
-      if (target) {
-        target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
+  <section class="card">
+    <h2>🏆 لوحة الإنجازات</h2>
+    <p>المفاجآت المكتشفة: <span id="points">0</span></p>
+    <p>الإجابات الصحيحة: <span id="correct">0</span></p>
+    <p style="margin-top:15px">كملي اللعب واجمعي النقاط! 🌟</p>
+  </section>
 
-    function startQuiz() {
-      currentQuestion = 0;
-      score = 0;
-      document.getElementById("score").textContent = score;
-      currentGame = quizQuestions.map(q => ({ ...q, userCorrect: false }));
-      showSection("quiz");
-      showQuestion();
-    }
+</div>
 
-    function showQuestion() {
-      const container = document.getElementById("quizContent");
-      if (currentQuestion >= currentGame.length) {
-        const correct = currentGame.filter(q => q.userCorrect).length;
-        container.innerHTML = `
-          <div class="question">
-            <h3>🎉 خلصتي الاختبار!</h3>
-            <p>إجاباتك الصحيحة: ${correct} من ${currentGame.length}</p>
-          </div>
-          <div class="button-row">
-            <button onclick="startQuiz()">إعادة اللعب 🔄</button>
-            <button class="secondary" onclick="showSection('games')">رجوع للألعاب</button>
-          </div>`;
-        return;
-      }
+<footer>
+  Made with 💜 for Maryam
+  <br>
+  © 2026 Mary's World
+</footer>
 
-      const q = currentGame[currentQuestion];
-      container.innerHTML = `
-        <p class="score-line">السؤال ${currentQuestion + 1} من ${currentGame.length}</p>
-        <div class="question">${q.q}</div>
-        <div class="answers">
-          ${q.a.map((answer, index) => `<button class="answer" onclick="checkAnswer(${index})">${answer}</button>`).join("")}
-        </div>`;
-    }
+<script>
+let points = 0;
+let correct = 0;
+let current = 0;
 
-    function checkAnswer(index) {
-      const q = currentGame[currentQuestion];
-      const buttons = document.querySelectorAll("#quizContent .answer");
-      buttons.forEach(button => button.disabled = true);
+const questions = [
+  {
+    q: "ما هو الشيء الذي كلما أخذت منه كبر؟",
+    a: ["البحر","الحفرة","الشجرة"],
+    correct: 1
+  },
+  {
+    q: "كم عدد أيام الأسبوع؟",
+    a: ["خمسة","سبعة","ثمانية"],
+    correct: 1
+  },
+  {
+    q: "ما هو الكوكب الأحمر؟",
+    a: ["المريخ","الأرض","الزهرة"],
+    correct: 0
+  },
+  {
+    q: "ما هو الحيوان المعروف بسفينة الصحراء؟",
+    a: ["الحصان","الجمل","الفيل"],
+    correct: 1
+  }
+];
 
-      if (index === q.correct) {
-        q.userCorrect = true;
-        score++;
-        document.getElementById("score").textContent = score;
-        buttons[index].classList.add("correct");
-      } else {
-        buttons[index].classList.add("wrong");
-        buttons[q.correct].classList.add("correct");
-      }
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  points++;
+  updateScore();
+}
 
-      const next = document.createElement("button");
-      next.textContent = currentQuestion === currentGame.length - 1 ? "عرض النتيجة" : "السؤال التالي ←";
-      next.onclick = () => { currentQuestion++; showQuestion(); };
-      document.getElementById("quizContent").appendChild(next);
-    }
+function checkAnswer(index) {
+  const q = questions[current];
 
-    function startFunny() {
-      showSection("funny");
-      const content = document.getElementById("funnyContent");
-      const question = funnyQuestions[Math.floor(Math.random() * funnyQuestions.length)];
-      content.innerHTML = `
-        <div class="question">${question}</div>
-        <p style="text-align:center">فكري في إجابتك وقوليها بصوت عالي 😄</p>
-        <div class="button-row">
-          <button onclick="startFunny()">سؤال تاني 😂</button>
-        </div>`;
-    }
+  if(index === q.correct) {
+    document.getElementById("result").innerHTML =
+      "🎉 إجابة صحيحة! برافو يا مريم";
+    correct++;
+    points++;
+  } else {
+    document.getElementById("result").innerHTML =
+      "😄 إجابة مش صحيحة، حاولي تاني!";
+  }
 
-    function openGift() {
-      const result = document.getElementById("giftResult");
-      const gift = gifts[Math.floor(Math.random() * gifts.length)];
-      result.textContent = gift;
-    }
-  </script>
+  updateScore();
+}
+
+function nextQuestion() {
+  current = (current + 1) % questions.length;
+
+  const q = questions[current];
+
+  document.getElementById("question").innerText = q.q;
+
+  document.getElementById("answers").innerHTML =
+    q.a.map((answer,i) =>
+      `<button onclick="checkAnswer(${i})">${answer}</button>`
+    ).join("");
+
+  document.getElementById("result").innerText = "";
+}
+
+function updateScore() {
+  document.getElementById("points").innerText = points;
+  document.getElementById("correct").innerText = correct;
+}
+
+const funnyQuestions = [
+  "لو بقيتي غير مرئية لمدة يوم، هتعملي إيه؟",
+  "لو عندك آلة زمن، هتروحي للماضي ولا المستقبل؟",
+  "لو تقدري تتكلمي مع الحيوانات، هتختاري مين؟",
+  "لو كسبتي رحلة مجانية، هتسافري فين؟",
+  "لو بقيتي مديرة المدرسة ليوم، أول قرار هيكون إيه؟",
+  "لو عندك قوة خارقة، هتختاري إيه؟"
+];
+
+function randomQuestion() {
+  const random = Math.floor(Math.random() * funnyQuestions.length);
+  document.getElementById("funnyQuestion").innerText =
+    funnyQuestions[random];
+}
+
+function createSparkle() {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.innerHTML = ["💜","✨","🌸","💗"][Math.floor(Math.random()*4)];
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = "-30px";
+  s.style.fontSize = (15 + Math.random()*15) + "px";
+  s.style.animationDuration = (3 + Math.random()*5) + "s";
+
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 8000);
+}
+
+setInterval(createSparkle, 700);
+</script>
+
 </body>
 </html>
